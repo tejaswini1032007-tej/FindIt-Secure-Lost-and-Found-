@@ -335,7 +335,7 @@ if st.session_state.user:
                     headers={
                         "Authorization": st.session_state.token
                     },
-                    timeout=5
+                    timeout=60
                 )
 
                 if response.status_code == 200:
