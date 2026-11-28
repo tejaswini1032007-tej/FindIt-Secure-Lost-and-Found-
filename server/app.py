@@ -1,6 +1,6 @@
 
-from flask import Flask, jsonify, request
-from authentication import register_user, login_user, verify_token 
+from authentication import register_user, login_user, verify_token
+from database import get_connection, create_tables
 import os
 
 # Check whether the client has a valid token
@@ -14,7 +14,7 @@ def authenticate_request():
     return verify_token(token)
 
 app = Flask(__name__)
-
+create_tables()
 
 # Home route
 @app.route("/")
@@ -62,9 +62,6 @@ def register():
         return jsonify({"message": message}), 201
 
     return jsonify({"message": message}), 409
-
-
-from database import get_connection
 
 # Report a lost item
 @app.route("/lost", methods=["POST"])
