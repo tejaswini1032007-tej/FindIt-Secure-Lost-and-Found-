@@ -354,8 +354,8 @@ if st.session_state.user:
                     else:
                         st.info("No found items reported yet.")
 
-            except requests.exceptions.RequestException:
-                st.error("Unable to connect to server.")
+            except requests.exceptions.RequestException as e:
+                    st.error(f"Connection Error: {e}")
 
     if st.button("Logout"):
         st.session_state.user = None
@@ -400,7 +400,7 @@ else:
                         "email": email,
                         "password": password
                     },
-                    timeout=5
+                    timeout=60
                 )
 
                 if response.status_code == 200:
@@ -414,8 +414,8 @@ else:
                 else:
                     st.error(response.json()["message"])
 
-            except requests.exceptions.RequestException:
-                st.error("Unable to connect to server.")
+            except requests.exceptions.RequestException as e:
+                st.error(f"Login Connection Error: {e}")
 
     # REGISTER
     with tab2:
@@ -453,7 +453,7 @@ else:
                             "email": email,
                             "password": password
                         },
-                        timeout=5
+                        timeout=60
                     )
 
                     if response.status_code == 201:
