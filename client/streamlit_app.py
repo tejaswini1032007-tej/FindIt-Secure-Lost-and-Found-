@@ -2,21 +2,18 @@ import streamlit as st
 import requests
 
 # Server address
-SERVER = "https://YOUR-RENDER-URL.onrender.com"
+SERVER = "https://findit-secure-lost-and-found.onrender.com"
+
+# Page configuration
+st.set_page_config(
+    page_title="FindIt",
+    page_icon="🔍",
+    layout="wide"
+)
+
 # FindIt Light Elachi Green Theme
 st.markdown("""
 <style>
-
-/* Main background */
-.stApp {
-    background-color: #F5F9F4;
-}
-
-/* Headings */
-h1, h2, h3 {
-    color: #527A5B !important;
-}
-
 /* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #DDEBDD;
@@ -82,15 +79,78 @@ h1, h2, h3 {
     background-color: #527A5B;
 }
 
+/* Make all normal text darker and readable */
+.stApp p,
+.stApp label,
+.stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stMarkdownContainer"] p {
+    color: #294B35 !important;
+}
+
+/* Headings */
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #315C45 !important;
+}
+
+/* Login and Register tabs */
+.stTabs [data-baseweb="tab"] {
+    color: #315C45 !important;
+    font-weight: 600;
+}
+
+/* Input text */
+.stTextInput input,
+.stTextArea textarea {
+    color: #294B35 !important;
+}
+
+/* Make all text clearly visible */
+.stApp,
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp div,
+.stApp small {
+    color: #294B35 !important;
+}
+
+/* Main headings */
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: #315C45 !important;
+}
+
+/* Subtitle */
+.stApp [data-testid="stMarkdownContainer"] p {
+    color: #315C45 !important;
+    opacity: 1 !important;
+}
+
+/* Email and Password labels */
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] p {
+    color: #294B35 !important;
+    opacity: 1 !important;
+}
+
+/* Login and Register tabs */
+.stTabs [data-baseweb="tab"] {
+    color: #315C45 !important;
+    opacity: 1 !important;
+}
+
+/* Input text */
+.stTextInput input {
+    color: #294B35 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# Page configuration
-st.set_page_config(
-    page_title="FindIt",
-    page_icon="🔍",
-    layout="wide"
-)
+
 
 # Session state
 if "user" not in st.session_state:
