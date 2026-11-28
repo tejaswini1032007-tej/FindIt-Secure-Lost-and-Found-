@@ -14,11 +14,24 @@ st.set_page_config(
 # FindIt Light Elachi Green Theme
 st.markdown("""
 <style>
-/* Date input visibility */
+/* Date input - White background */
 [data-testid="stDateInput"] input {
     background-color: #FFFFFF !important;
     color: #294B35 !important;
     border: 1px solid #8FB991 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* Date picker container */
+[data-testid="stDateInput"] > div {
+    background-color: #FFFFFF !important;
+}
+
+/* Date picker icon */
+[data-testid="stDateInput"] button {
+    background-color: #FFFFFF !important;
+    color: #294B35 !important;
 }
 
 /* Date input text and icon */
