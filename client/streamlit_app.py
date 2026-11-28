@@ -14,6 +14,17 @@ st.set_page_config(
 # FindIt Light Elachi Green Theme
 st.markdown("""
 <style>
+/* Date input visibility */
+[data-testid="stDateInput"] input {
+    background-color: #FFFFFF !important;
+    color: #294B35 !important;
+    border: 1px solid #8FB991 !important;
+}
+
+/* Date input text and icon */
+[data-testid="stDateInput"] label {
+    color: #294B35 !important;
+}
 /* Main page background */
 .stApp,
 [data-testid="stAppViewContainer"] {
