@@ -14,6 +14,22 @@ st.set_page_config(
 # FindIt Light Elachi Green Theme
 st.markdown("""
 <style>
+/* Main page background */
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background-color: #EDF4EB !important;
+}
+
+/* Header background */
+[data-testid="stHeader"] {
+    background-color: #EDF4EB !important;
+}
+
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background-color: #B8D2B5 !important;
+}
+
 /* Sidebar */
 [data-testid="stSidebar"] {
     background-color: #DDEBDD;
