@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 
 # Server address
-SERVER = "http://127.0.0.1:5000"
+SERVER = "https://YOUR-RENDER-URL.onrender.com"
 # FindIt Light Elachi Green Theme
 st.markdown("""
 <style>
@@ -120,7 +120,7 @@ if st.session_state.user:
 
         st.markdown("---")
         st.caption("Secure Lost and Found Management")
-        
+
     st.markdown(f"""
 <div style="
     background: linear-gradient(135deg, #B8D2B5, #EDF4EB);
