@@ -1,7 +1,10 @@
 
 import secrets
+import sqlite3
+import psycopg2
+
 from werkzeug.security import generate_password_hash, check_password_hash
-from database import get_connection
+from database import get_connection, DATABASE_URL
 
 
 # Register a new user
@@ -13,21 +16,26 @@ def register_user(username, email, password):
     try:
         hashed_password = generate_password_hash(password)
 
-        cursor.execute("""
+        placeholder = "%s" if DATABASE_URL else "?"
+
+        cursor.execute(f"""
             INSERT INTO users (username, email, password)
-            VALUES (?, ?, ?)
+            VALUES ({placeholder}, {placeholder}, {placeholder})
         """, (username, email, hashed_password))
 
         conn.commit()
         return True, "Registration successful!"
 
-    except Exception as e:
-        if "UNIQUE constraint failed" in str(e):
-            return False, "Email already registered!"
+    except (sqlite3.IntegrityError, psycopg2.IntegrityError):
+        conn.rollback()
+        return False, "Email already registered!"
 
+    except Exception:
+        conn.rollback()
         return False, "Registration failed!"
 
     finally:
+        cursor.close()
         conn.close()
 
 
@@ -38,8 +46,10 @@ def login_user(email, password):
     cursor = conn.cursor()
 
     try:
+        placeholder = "%s" if DATABASE_URL else "?"
+
         cursor.execute(
-            "SELECT * FROM users WHERE email = ?",
+            f"SELECT * FROM users WHERE email = {placeholder}",
             (email,)
         )
 
@@ -47,13 +57,11 @@ def login_user(email, password):
 
         if user and check_password_hash(user["password"], password):
 
-            # Generate a unique token
             token = secrets.token_urlsafe(32)
 
-            # Store token in database
-            cursor.execute("""
+            cursor.execute(f"""
                 INSERT INTO tokens (token, user_id)
-                VALUES (?, ?)
+                VALUES ({placeholder}, {placeholder})
             """, (token, user["user_id"]))
 
             conn.commit()
@@ -72,7 +80,9 @@ def login_user(email, password):
         return False, "Invalid email or password!"
 
     finally:
+        cursor.close()
         conn.close()
+
 
 # Verify security token
 def verify_token(token):
@@ -83,21 +93,27 @@ def verify_token(token):
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
-        SELECT users.user_id, users.username, users.email
-        FROM tokens
-        JOIN users ON tokens.user_id = users.user_id
-        WHERE tokens.token = ?
-    """, (token,))
+    try:
+        placeholder = "%s" if DATABASE_URL else "?"
 
-    user = cursor.fetchone()
-    conn.close()
+        cursor.execute(f"""
+            SELECT users.user_id, users.username, users.email
+            FROM tokens
+            JOIN users ON tokens.user_id = users.user_id
+            WHERE tokens.token = {placeholder}
+        """, (token,))
 
-    if user:
-        return {
-            "user_id": user["user_id"],
-            "username": user["username"],
-            "email": user["email"]
-        }
+        user = cursor.fetchone()
 
-    return None        
+        if user:
+            return {
+                "user_id": user["user_id"],
+                "username": user["username"],
+                "email": user["email"]
+            }
+
+        return None
+
+    finally:
+        cursor.close()
+        conn.close()

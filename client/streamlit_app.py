@@ -14,29 +14,36 @@ st.set_page_config(
 # FindIt Light Elachi Green Theme
 st.markdown("""
 <style>
-/* Date input - White background */
+/* Date input box */
 [data-testid="stDateInput"] input {
     background-color: #FFFFFF !important;
     color: #294B35 !important;
+    -webkit-text-fill-color: #294B35 !important;
     border: 1px solid #8FB991 !important;
     border-radius: 10px !important;
-    box-shadow: none !important;
 }
 
-/* Date picker container */
-[data-testid="stDateInput"] > div {
+/* Date input container */
+[data-testid="stDateInput"] [data-baseweb="input"] {
     background-color: #FFFFFF !important;
 }
 
-/* Date picker icon */
-[data-testid="stDateInput"] button {
+/* Calendar popup */
+[data-baseweb="popover"],
+[data-baseweb="calendar"] {
     background-color: #FFFFFF !important;
     color: #294B35 !important;
 }
 
-/* Date input text and icon */
-[data-testid="stDateInput"] label {
+/* Calendar days */
+[data-baseweb="calendar"] button {
+    background-color: #FFFFFF !important;
     color: #294B35 !important;
+}
+
+/* Calendar hover */
+[data-baseweb="calendar"] button:hover {
+    background-color: #DDEBDD !important;
 }
 /* Main page background */
 .stApp,
@@ -186,7 +193,26 @@ st.markdown("""
 .stTextInput input {
     color: #294B35 !important;
 }
+/* Entire date entry box */
+[data-testid="stDateInput"] div[data-baseweb="input"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #8FB991 !important;
+    border-radius: 10px !important;
+}
 
+/* Date text */
+[data-testid="stDateInput"] input {
+    background-color: #FFFFFF !important;
+    color: #294B35 !important;
+    -webkit-text-fill-color: #294B35 !important;
+    opacity: 1 !important;
+}
+
+/* Date icon */
+[data-testid="stDateInput"] button {
+    background-color: #FFFFFF !important;
+    color: #294B35 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -442,30 +468,32 @@ else:
                 st.error(f"Login Connection Error: {e}")
 
     # REGISTER
+   
+    # REGISTER
     with tab2:
         st.subheader("Create a FindIt Account")
 
-        username = st.text_input("Username", key="reg_username")
-        email = st.text_input("Email", key="reg_email")
-        password = st.text_input(
+        reg_username = st.text_input("Username", key="reg_username")
+        reg_email = st.text_input("Email", key="reg_email")
+        reg_password = st.text_input(
             "Password",
             type="password",
             key="reg_password"
         )
-        confirm_password = st.text_input(
+        reg_confirm_password = st.text_input(
             "Confirm Password",
             type="password",
             key="reg_confirm"
         )
 
         if st.button("Register"):
-            if not username or not email or not password:
+            if not reg_username.strip() or not reg_email.strip() or not reg_password or not reg_confirm_password:
                 st.warning("Please fill all fields.")
 
-            elif password != confirm_password:
+            elif reg_password != reg_confirm_password:
                 st.error("Passwords do not match!")
 
-            elif len(password) < 8:
+            elif len(reg_password) < 8:
                 st.warning("Password must contain at least 8 characters.")
 
             else:
@@ -473,9 +501,9 @@ else:
                     response = requests.post(
                         SERVER + "/register",
                         json={
-                            "username": username,
-                            "email": email,
-                            "password": password
+                            "username": reg_username.strip(),
+                            "email": reg_email.strip(),
+                            "password": reg_password
                         },
                         timeout=60
                     )

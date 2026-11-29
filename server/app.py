@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, request
 from authentication import register_user, login_user, verify_token
-from database import get_connection, create_tables
+from database import get_connection, create_tables, DATABASE_URL
 import os
 
 # Check whether the client has a valid token
@@ -85,10 +85,12 @@ def report_lost():
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    placeholder = "%s" if DATABASE_URL else "?"
+
+    cursor.execute(f"""
         INSERT INTO lost_items
         (user_id, item_name, description, location, date)
-        VALUES (?, ?, ?, ?, ?)
+        VALUES ({placeholder}, {placeholder}, {placeholder}, {placeholder}, {placeholder})
     """, (user_id, item_name, description, location, date))
 
     conn.commit()
@@ -121,10 +123,12 @@ def report_found():
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
+    placeholder = "%s" if DATABASE_URL else "?"
+
+    cursor.execute(f"""
         INSERT INTO found_items
         (user_id, item_name, description, location, date)
-        VALUES (?, ?, ?, ?, ?)
+        VALUES ({placeholder}, {placeholder}, {placeholder}, {placeholder}, {placeholder})
     """, (user_id, item_name, description, location, date))
 
     conn.commit()
