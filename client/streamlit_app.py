@@ -6,215 +6,191 @@ SERVER = "https://findit-secure-lost-and-found.onrender.com"
 
 # Page configuration
 st.set_page_config(
-    page_title="FindIt",
+    page_title="Find It or Loose It ",
     page_icon="🔍",
     layout="wide"
 )
 
-# FindIt Light Elachi Green Theme
+
+# FindIt - Clean Blue Purple Theme
 st.markdown("""
 <style>
-/* Date input box */
-[data-testid="stDateInput"] input {
-    background-color: #FFFFFF !important;
-    color: #294B35 !important;
-    -webkit-text-fill-color: #294B35 !important;
-    border: 1px solid #8FB991 !important;
-    border-radius: 10px !important;
-}
 
-/* Date input container */
-[data-testid="stDateInput"] [data-baseweb="input"] {
-    background-color: #FFFFFF !important;
-}
-
-/* Calendar popup */
-[data-baseweb="popover"],
-[data-baseweb="calendar"] {
-    background-color: #FFFFFF !important;
-    color: #294B35 !important;
-}
-
-/* Calendar days */
-[data-baseweb="calendar"] button {
-    background-color: #FFFFFF !important;
-    color: #294B35 !important;
-}
-
-/* Calendar hover */
-[data-baseweb="calendar"] button:hover {
-    background-color: #DDEBDD !important;
-}
-/* Main page background */
+/* Main background */
 .stApp,
 [data-testid="stAppViewContainer"] {
-    background-color: #EDF4EB !important;
+    background-color: #F3F5FC !important;
 }
 
-/* Header background */
+/* Header */
 [data-testid="stHeader"] {
-    background-color: #EDF4EB !important;
+    background-color: #F3F5FC !important;
 }
 
-/* Sidebar background */
-[data-testid="stSidebar"] {
-    background-color: #B8D2B5 !important;
-}
-
-/* Sidebar */
-[data-testid="stSidebar"] {
-    background-color: #DDEBDD;
-}
-
-[data-testid="stSidebar"] * {
-    color: #315C45 !important;
-}
-
-/* Buttons */
-.stButton > button {
-    background-color: #A9C9A8;
-    color: #24452F;
-    border: 1px solid #C5DCC4;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-.stButton > button:hover {
-    background-color: #8FB991;
-    color: white;
-}
-
-/* Input fields */
-.stTextInput input,
-.stTextArea textarea {
-    background-color: white;
-    border: 1px solid #C5DCC4;
-    border-radius: 8px;
-}
-
-/* Forms */
-[data-testid="stForm"] {
-    background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #DDEBDD;
-}
-
-/* Tabs */
-/* Dashboard tabs */
-.stTabs [data-baseweb="tab-list"] {
-    gap: 15px;
-    background-color: #E4EEE1;
-    padding: 10px;
-    border-radius: 12px;
-}
-
-.stTabs [data-baseweb="tab"] {
-    background-color: transparent;
-    color: #527A5B;
-    border-radius: 8px;
-    padding: 10px 18px;
-    font-weight: 600;
-}
-
-.stTabs [aria-selected="true"] {
-    background-color: #B8D2B5 !important;
-    color: #315C45 !important;
-}
-
-.stTabs [data-baseweb="tab-highlight"] {
-    background-color: #527A5B;
-}
-
-/* Make all normal text darker and readable */
-.stApp p,
-.stApp label,
-.stApp [data-testid="stWidgetLabel"] p,
-.stApp [data-testid="stMarkdownContainer"] p {
-    color: #294B35 !important;
+/* Main content width */
+.block-container {
+    max-width: 1100px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 /* Headings */
 .stApp h1,
 .stApp h2,
 .stApp h3 {
-    color: #315C45 !important;
+    color: #24345C !important;
+    font-weight: 700;
 }
 
-/* Login and Register tabs */
+/* Normal text and labels */
+.stApp p,
+.stApp label,
+.stApp [data-testid="stWidgetLabel"] p {
+    color: #24345C !important;
+}
+
+/* Input fields */
+.stTextInput input,
+.stTextArea textarea {
+    background-color: #E8EFFD !important;
+    color: #24345C !important;
+    border: 1px solid #D8E1F5 !important;
+    border-radius: 10px !important;
+    min-height: 48px;
+}
+
+/* Input focus */
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border: 1px solid #7560E8 !important;
+    box-shadow: 0 0 0 2px rgba(117, 96, 232, 0.15) !important;
+}
+
+/* Soft Sage Green Buttons */
+.stButton > button {
+    background: linear-gradient(100deg, #A8C9A5, #C1DCC0) !important;
+    color: #24345C !important;
+    border: none !important;
+    border-radius: 10px !important;
+    min-height: 48px;
+    font-weight: 600 !important;
+}
+
+/* Button hover */
+.stButton > button:hover {
+    background: linear-gradient(100deg, #91B991, #AED0AC) !important;
+    color: #24345C !important;
+    border: none !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    background: transparent !important;
+    gap: 20px;
+}
+
 .stTabs [data-baseweb="tab"] {
-    color: #315C45 !important;
+    color: #24345C !important;
     font-weight: 600;
 }
 
-/* Input text */
-.stTextInput input,
-.stTextArea textarea {
-    color: #294B35 !important;
+.stTabs [aria-selected="true"] {
+    color: #7055E8 !important;
 }
 
-/* Make all text clearly visible */
-.stApp,
-.stApp p,
-.stApp span,
-.stApp label,
-.stApp div,
-.stApp small {
-    color: #294B35 !important;
+/* Remove sidebar background */
+[data-testid="stSidebar"] {
+    background-color: #F3F5FC !important;
+}
+/* Rounded white login/register card */
+/* FindIt authentication card */
+.st-key-auth-card {
+    width: 100%;
+    box-sizing: border-box;
+    background: #FFFFFF !important;
+    border: none !important;
+    border-radius: 24px !important;
+    padding: 42px 54px !important;
+    box-shadow: 0 12px 40px rgba(40, 55, 100, 0.08);
 }
 
-/* Main headings */
-.stApp h1,
-.stApp h2,
-.stApp h3 {
-    color: #315C45 !important;
+/* Card headings */
+.st-key-auth-card h1 {
+    font-size: 40px !important;
+    margin-bottom: 25px !important;
 }
 
-/* Subtitle */
-.stApp [data-testid="stMarkdownContainer"] p {
-    color: #315C45 !important;
-    opacity: 1 !important;
+.st-key-auth-card h2 {
+    font-size: 27px !important;
+    margin-bottom: 25px !important;
 }
 
-/* Email and Password labels */
-.stApp [data-testid="stWidgetLabel"],
-.stApp [data-testid="stWidgetLabel"] p {
-    color: #294B35 !important;
-    opacity: 1 !important;
+/* Space between form fields */
+.st-key-auth-card [data-testid="stTextInput"] {
+    margin-bottom: 22px;
+}
+/* Inline account link */
+.st-key-auth-footer .stButton > button {
+    background: transparent !important;
+    color: #7055E8 !important;
+    border: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+}
+.st-key-register-footer .stButton > button {
+    background: transparent !important;
+    color: #7055E8 !important;
+    border: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    text-align: left !important;
+    font-weight: 600 !important;
+}
+/* All alert messages */
+[data-testid="stAlert"] {
+    background-color: #FFF4D6 !important;
+    border: 1px solid #E8D49A !important;
+    border-radius: 12px !important;
 }
 
-/* Login and Register tabs */
-.stTabs [data-baseweb="tab"] {
-    color: #315C45 !important;
-    opacity: 1 !important;
+/* Alert text and icons */
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] svg {
+    color: #59451A !important;
+    fill: #59451A !important;
 }
 
-/* Input text */
-.stTextInput input {
-    color: #294B35 !important;
+/* Alert message text */
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+    color: #59451A !important;
 }
-/* Entire date entry box */
-[data-testid="stDateInput"] div[data-baseweb="input"] {
-    background-color: #FFFFFF !important;
-    border: 1px solid #8FB991 !important;
-    border-radius: 10px !important;
-}
-
-/* Date text */
-[data-testid="stDateInput"] input {
-    background-color: #FFFFFF !important;
-    color: #294B35 !important;
-    -webkit-text-fill-color: #294B35 !important;
-    opacity: 1 !important;
+/* Force light warning and alert styling */
+div[data-testid="stAlert"] {
+    background: #FFF4D6 !important;
+    border: 1px solid #E8D49A !important;
+    border-radius: 12px !important;
 }
 
-/* Date icon */
-[data-testid="stDateInput"] button {
-    background-color: #FFFFFF !important;
-    color: #294B35 !important;
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlert"] [role="alert"] {
+    background: #FFF4D6 !important;
+    color: #59451A !important;
+}
+
+div[data-testid="stAlert"] * {
+    color: #59451A !important;
+}
+
+div[data-testid="stAlert"] p {
+    color: #59451A !important;
+    font-weight: 600 !important;
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 
 
@@ -225,11 +201,6 @@ if "user" not in st.session_state:
 if "token" not in st.session_state:
     st.session_state.token = None    
 
-# Application title
-st.title("🔍 FindIt")
-st.subheader("Secure Lost and Found Management System")
-
-st.write("Find your lost belongings easily and securely!")
 
 
 if st.session_state.user:
@@ -412,106 +383,164 @@ if st.session_state.user:
         st.session_state.token = None 
         st.rerun()
 
+
 else:
+    # Choose Login or Register page
+    if "auth_page" not in st.session_state:
+        st.session_state.auth_page = "login"
 
-    tab1, tab2 = st.tabs(["Login", "Register"])
+    # Center the authentication card
+    _, center, _ = st.columns([1, 1.2, 1])
 
-    st.markdown("""
-    <div style="
-        background: linear-gradient(135deg, #B8D2B5, #EDF4EB);
-        padding: 25px;
-        border-radius: 15px;
-        text-align: center;
-        margin-bottom: 20px;
-    ">
-        <h2 style="color:#315C45;">Welcome to FindIt 🌿</h2>
-        <p style="color:#405C46;">
-            Your trusted platform for lost and found belongings.
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
+    with center:
+        with st.container(key="auth-card", border=True):
 
-    # LOGIN
-    with tab1:
-        st.subheader("Login to FindIt")
+            # FindIt heading
+            st.markdown(
+                "<h1 style='color:#24345C; margin-bottom:5px;'>FindIt</h1>",
+                unsafe_allow_html=True
+            )
 
-        email = st.text_input("Email", key="login_email")
-        password = st.text_input(
-            "Password",
-            type="password",
-            key="login_password"
-        )
+            # ---------------- LOGIN PAGE ----------------
+            if st.session_state.auth_page == "login":
 
-        if st.button("Login"):
-            try:
-                response = requests.post(
-                    SERVER + "/login",
-                    json={
-                        "email": email,
-                        "password": password
-                    },
-                    timeout=60
+                st.markdown("## Login to Your Account")
+
+                email = st.text_input(
+                    "Email",
+                    key="login_email"
                 )
 
-                if response.status_code == 200:
-                    result = response.json()
+                password = st.text_input(
+                    "Password",
+                    type="password",
+                    key="login_password"
+                )
 
-                    st.session_state.user = result["user"]
-                    st.session_state.token = result["token"]
+                if st.button("Login", use_container_width=True):
+                    try:
+                        response = requests.post(
+                            SERVER + "/login",
+                            json={
+                                "email": email,
+                                "password": password
+                            },
+                            timeout=60
+                        )
 
-                    st.success("Login successful!")
-                    st.rerun()
-                else:
-                    st.error(response.json()["message"])
+                        if response.status_code == 200:
+                            result = response.json()
 
-            except requests.exceptions.RequestException as e:
-                st.error(f"Login Connection Error: {e}")
+                            st.session_state.user = result["user"]
+                            st.session_state.token = result["token"]
 
-    # REGISTER
-   
-    # REGISTER
-    with tab2:
-        st.subheader("Create a FindIt Account")
+                            st.rerun()
 
-        reg_username = st.text_input("Username", key="reg_username")
-        reg_email = st.text_input("Email", key="reg_email")
-        reg_password = st.text_input(
-            "Password",
-            type="password",
-            key="reg_password"
-        )
-        reg_confirm_password = st.text_input(
-            "Confirm Password",
-            type="password",
-            key="reg_confirm"
-        )
+                        else:
+                            st.error(response.json()["message"])
 
-        if st.button("Register"):
-            if not reg_username.strip() or not reg_email.strip() or not reg_password or not reg_confirm_password:
-                st.warning("Please fill all fields.")
+                    except requests.exceptions.RequestException as e:
+                        st.error(f"Login Connection Error: {e}")
 
-            elif reg_password != reg_confirm_password:
-                st.error("Passwords do not match!")
+                # Register link
+                with st.container(key="auth-footer"):
 
-            elif len(reg_password) < 8:
-                st.warning("Password must contain at least 8 characters.")
+                    col1, col2 = st.columns([0.85, 1.15])
 
+                    with col1:
+                        st.markdown("New user?")
+
+                    with col2:
+                        if st.button(
+                            "Create an account",
+                            key="go_register"
+                        ):
+                            st.session_state.auth_page = "register"
+                            st.rerun()
+
+            # ---------------- REGISTER PAGE ----------------
             else:
-                try:
-                    response = requests.post(
-                        SERVER + "/register",
-                        json={
-                            "username": reg_username.strip(),
-                            "email": reg_email.strip(),
-                            "password": reg_password
-                        },
-                        timeout=60
-                    )
 
-                    if response.status_code == 201:
-                        st.success("Registration successful! Please login.")
+                st.markdown("## Create Your Account")
+
+                reg_username = st.text_input(
+                    "Username",
+                    key="reg_username"
+                )
+
+                reg_email = st.text_input(
+                    "Email",
+                    key="reg_email"
+                )
+
+                reg_password = st.text_input(
+                    "Password",
+                    type="password",
+                    key="reg_password"
+                )
+
+                reg_confirm_password = st.text_input(
+                    "Confirm Password",
+                    type="password",
+                    key="reg_confirm"
+                )
+
+                if st.button(
+                    "Create Account",
+                    use_container_width=True
+                ):
+
+                    if (
+                        not reg_username.strip()
+                        or not reg_email.strip()
+                        or not reg_password
+                        or not reg_confirm_password
+                    ):
+                        st.warning("Please fill all fields.")
+
+                    elif reg_password != reg_confirm_password:
+                        st.error("Passwords do not match!")
+
+                    elif len(reg_password) < 8:
+                        st.warning(
+                            "Password must contain at least 8 characters."
+                        )
+
                     else:
-                        st.error(response.json()["message"])
+                        try:
+                            response = requests.post(
+                                SERVER + "/register",
+                                json={
+                                    "username": reg_username.strip(),
+                                    "email": reg_email.strip(),
+                                    "password": reg_password
+                                },
+                                timeout=60
+                            )
 
-                except requests.exceptions.RequestException as e:
-                    st.error(f"Connection Error: {e}")
+                            if response.status_code == 201:
+                                st.success(
+                                    "Registration successful! Please login."
+                                )
+
+                                st.session_state.auth_page = "login"
+                                st.rerun()
+
+                            else:
+                                st.error(response.json()["message"])
+
+                        except requests.exceptions.RequestException as e:
+                            st.error(f"Connection Error: {e}")
+
+                # Back to login link
+                with st.container(key="register-footer"):
+
+                    col1, col2 = st.columns([1.2, 0.8])
+
+                    with col1:
+                        st.markdown("Already have an account?")
+
+                    with col2:
+                        if st.button("Login", key="go_login"):
+                            st.session_state.auth_page = "login"
+                            st.rerun()
