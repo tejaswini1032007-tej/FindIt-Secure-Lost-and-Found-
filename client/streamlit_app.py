@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 
 # Server address
-SERVER = "http://127.0.0.1:5000"
+SERVER = "https://findit-secure-lost-and-found.onrender.com"
 
 # Page configuration
 st.set_page_config(
