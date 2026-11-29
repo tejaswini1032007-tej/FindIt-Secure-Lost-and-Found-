@@ -2,7 +2,7 @@ import streamlit as st
 import requests
 
 # Server address
-SERVER = "https://findit-secure-lost-and-found.onrender.com"
+SERVER = "http://127.0.0.1:5000"
 
 # Page configuration
 st.set_page_config(
@@ -188,6 +188,66 @@ div[data-testid="stAlert"] p {
     color: #59451A !important;
     font-weight: 600 !important;
 }
+/* Finder Contact Details Expander */
+div[data-testid="stExpander"] details > summary {
+    background-color: #E4EEE1 !important;
+    color: #527A5B !important;
+    border: 1px solid #C1DCC0 !important;
+    border-radius: 10px !important;
+}
+
+div[data-testid="stExpander"] details > summary p,
+div[data-testid="stExpander"] details > summary span {
+    color: #527A5B !important;
+    font-weight: 600 !important;
+}
+
+div[data-testid="stExpander"] details[open] > summary {
+    background-color: #E4EEE1 !important;
+}
+
+/* Small red delete buttons */
+.st-key-delete-lost button,
+.st-key-delete-found button {
+    background: #FCE8E8 !important;
+    color: #B42318 !important;
+    border: 1px solid #F2C6C6 !important;
+    border-radius: 8px !important;
+    width: 38px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+}
+
+.st-key-delete-lost button:hover,
+.st-key-delete-found button:hover {
+    background: #F8D5D5 !important;
+    color: #991B1B !important;
+}
+
+/* Readable warning and error messages */
+div[data-testid="stAlert"] {
+    background: #FFF4D6 !important;
+    border: 1px solid #E8D49A !important;
+    border-radius: 12px !important;
+}
+
+div[data-testid="stAlert"] * {
+    color: #59451A !important;
+    font-weight: 600 !important;
+}
+
+/* Readable captions and comments */
+.stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stCaptionContainer"] * {
+    color: #526653 !important;
+}
+
+.stApp [data-testid="stMarkdownContainer"] p {
+    color: #24345C !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -244,6 +304,7 @@ if st.session_state.user:
     ])
 
     # LOST ITEM FORM
+    
     with tab1:
 
         st.markdown("""
@@ -255,6 +316,20 @@ if st.session_state.user:
 
         lost_name = st.text_input("Item Name", key="lost_name")
         lost_desc = st.text_area("Description", key="lost_desc")
+
+        lost_image = st.file_uploader(
+            "Upload Item Image (Optional)",
+            type=["png", "jpg", "jpeg", "webp"],
+            key="lost_image"
+        )
+
+        if lost_image:
+            st.image(
+                lost_image,
+                caption="Lost Item Image Preview",
+                width=250
+            )
+
         lost_location = st.text_input("Lost Location", key="lost_location")
         lost_date = st.date_input("Lost Date", key="lost_date")
 
@@ -264,33 +339,50 @@ if st.session_state.user:
                 st.warning("Please fill the required fields.")
 
             else:
+
                 data = {
-                    "user_id": user["user_id"],
                     "item_name": lost_name,
                     "description": lost_desc,
                     "location": lost_location,
                     "date": str(lost_date)
                 }
 
+                files = None
+
+                if lost_image:
+                    files = {
+                        "image": (
+                            lost_image.name,
+                            lost_image.getvalue(),
+                            lost_image.type
+                        )
+                    }
+
                 try:
                     response = requests.post(
                         SERVER + "/lost",
-                        json=data,
+                        data=data,
+                        files=files,
                         headers={
                             "Authorization": st.session_state.token
                         },
-                        timeout=5
+                        timeout=60
                     )
 
                     if response.status_code == 201:
                         st.success(response.json()["message"])
                     else:
-                        st.error(response.json()["message"])
+                        st.error(
+                            response.json().get(
+                                "message",
+                                "Unable to report lost item."
+                            )
+                        )
 
                 except requests.exceptions.RequestException:
                     st.error("Server connection failed.")
 
-    # FOUND ITEM FORM
+   
     with tab2:
 
         st.markdown("""
@@ -302,6 +394,20 @@ if st.session_state.user:
 
         found_name = st.text_input("Item Name", key="found_name")
         found_desc = st.text_area("Description", key="found_desc")
+
+        found_image = st.file_uploader(
+            "Upload Item Image (Optional)",
+            type=["png", "jpg", "jpeg", "webp"],
+            key="found_image"
+        )
+
+        if found_image:
+            st.image(
+                found_image,
+                caption="Found Item Image Preview",
+                width=250
+            )
+
         found_location = st.text_input("Found Location", key="found_location")
         found_date = st.date_input("Found Date", key="found_date")
 
@@ -311,31 +417,50 @@ if st.session_state.user:
                 st.warning("Please fill the required fields.")
 
             else:
+
                 data = {
-                    "user_id": user["user_id"],
                     "item_name": found_name,
                     "description": found_desc,
                     "location": found_location,
                     "date": str(found_date)
                 }
 
+                files = None
+
+                if found_image:
+                    files = {
+                        "image": (
+                            found_image.name,
+                            found_image.getvalue(),
+                            found_image.type
+                        )
+                    }
+
                 try:
                     response = requests.post(
                         SERVER + "/found",
-                        json=data,
+                        data=data,
+                        files=files,
                         headers={
                             "Authorization": st.session_state.token
                         },
-                        timeout=5
+                        timeout=60
                     )
+
                     if response.status_code == 201:
                         st.success(response.json()["message"])
                     else:
-                        st.error(response.json()["message"])
+                        st.error(
+                            response.json().get(
+                                "message",
+                                "Unable to report found item."
+                            )
+                        )
 
                 except requests.exceptions.RequestException:
                     st.error("Server connection failed.")
 
+   
     # VIEW ITEMS
     with tab3:
 
@@ -348,6 +473,13 @@ if st.session_state.user:
 </div>
 """, unsafe_allow_html=True)
 
+        if "findit_items" not in st.session_state:
+            st.session_state.findit_items = None
+
+        if "finder_contacts" not in st.session_state:
+            st.session_state.finder_contacts = {}
+
+        # REFRESH ITEMS
         if st.button("Refresh Items"):
 
             try:
@@ -360,23 +492,226 @@ if st.session_state.user:
                 )
 
                 if response.status_code == 200:
+                    st.session_state.findit_items = response.json()
+                    st.session_state.finder_contacts = {}
+                    st.success("Items refreshed successfully!")
 
-                    data = response.json()
-
-                    st.markdown("### 🔴 Lost Items")
-                    if data["lost_items"]:
-                        st.dataframe(data["lost_items"], use_container_width=True)
-                    else:
-                        st.info("No lost items reported yet.")
-
-                    st.markdown("### 🟢 Found Items")
-                    if data["found_items"]:
-                        st.dataframe(data["found_items"], use_container_width=True)
-                    else:
-                        st.info("No found items reported yet.")
+                else:
+                    st.error("Unable to retrieve items.")
 
             except requests.exceptions.RequestException as e:
-                    st.error(f"Connection Error: {e}")
+                st.error(f"Connection Error: {e}")
+
+        # DISPLAY ITEMS
+        if st.session_state.findit_items is not None:
+
+            data = st.session_state.findit_items
+
+            # LOST ITEMS
+            st.markdown("### 🔴 Lost Items")
+
+            if data["lost_items"]:
+
+                for item in data["lost_items"]:
+
+                    with st.container(border=True):
+
+                        col1, col2, col3 = st.columns([1, 2, 0.25])
+
+                        with col1:
+                            if item.get("image_path"):
+                                image_url = (
+                                    SERVER + "/uploads/" + item["image_path"]
+                                )
+                                st.image(image_url, width="stretch")
+                            else:
+                                st.caption("No image uploaded")
+
+                        with col2:
+                            st.markdown(f"**📦 {item['item_name']}**")
+
+                            st.write(
+                                item.get("description")
+                                or "No description provided."
+                            )
+
+                            st.caption(
+                                f"📍 {item['location']}  |  📅 {item['date']}"
+                            )
+
+                            st.caption("Status: Lost")
+
+                        # DELETE LOST ITEM
+                        with col3:
+                            with st.container(key=f"delete-lost-{item['item_id']}"):
+                                if st.button(
+                                    "🗑️",
+                                    key=f"delete_lost_{item['item_id']}",
+                                    help="Delete this lost item"
+                                ):
+
+                                    try:
+                                        delete_response = requests.delete(
+                                            SERVER + f"/lost/{item['item_id']}",
+                                            headers={
+                                                "Authorization": st.session_state.token
+                                            },
+                                            timeout=60
+                                        )
+
+                                        if delete_response.status_code == 200:
+
+                                            st.session_state.findit_items["lost_items"] = [
+                                                x for x in st.session_state.findit_items["lost_items"]
+                                                if x["item_id"] != item["item_id"]
+                                            ]
+
+                                            st.success("Lost item deleted successfully!")
+                                            st.rerun()
+
+                                        else:
+                                            st.error(
+                                                delete_response.json().get(
+                                                    "message",
+                                                    "Unable to delete item."
+                                                )
+                                            )
+
+                                    except requests.exceptions.RequestException:
+                                        st.error("Server connection failed.")
+
+            else:
+                st.info("No lost items reported yet.")
+
+            # FOUND ITEMS
+            st.markdown("### 🟢 Found Items")
+
+            if data["found_items"]:
+
+                for item in data["found_items"]:
+
+                    found_id = item["found_id"]
+
+                    with st.container(border=True):
+
+                        col1, col2, col3 = st.columns([1, 2, 0.25])
+
+                        with col1:
+                            if item.get("image_path"):
+                                image_url = (
+                                    SERVER + "/uploads/" + item["image_path"]
+                                )
+                                st.image(image_url, width="stretch")
+                            else:
+                                st.caption("No image uploaded")
+
+                        with col2:
+                            st.markdown(f"**🎒 {item['item_name']}**")
+
+                            st.write(
+                                item.get("description")
+                                or "No description provided."
+                            )
+
+                            st.caption(
+                                f"📍 {item['location']}  |  📅 {item['date']}"
+                            )
+
+                            st.caption(
+                                f"Status: {item.get('status', 'Available')}"
+                            )
+
+                            # CONTACT FINDER
+                            if st.button(
+                                "Contact Finder",
+                                key=f"contact_{found_id}"
+                            ):
+
+                                try:
+                                    contact_response = requests.get(
+                                        SERVER + f"/found/{found_id}/contact",
+                                        headers={
+                                            "Authorization": st.session_state.token
+                                        },
+                                        timeout=60
+                                    )
+
+                                    if contact_response.status_code == 200:
+                                        st.session_state.finder_contacts[found_id] = (
+                                            contact_response.json()
+                                        )
+
+                                    else:
+                                        st.error(
+                                            contact_response.json().get(
+                                                "message",
+                                                "Unable to retrieve contact details."
+                                            )
+                                        )
+
+                                except requests.exceptions.RequestException as e:
+                                    st.error(f"Connection Error: {e}")
+
+                        # DELETE FOUND ITEM
+                        with col3:
+                            with st.container(key=f"delete-found-{found_id}"):
+                                if st.button(
+                                    "🗑️",
+                                    key=f"delete_found_{found_id}",
+                                    help="Delete this found item"
+                                ):
+
+                                    try:
+                                        delete_response = requests.delete(
+                                            SERVER + f"/found/{found_id}",
+                                            headers={
+                                                "Authorization": st.session_state.token
+                                            },
+                                            timeout=60
+                                        )
+
+                                        if delete_response.status_code == 200:
+
+                                            st.session_state.findit_items["found_items"] = [
+                                                x for x in st.session_state.findit_items["found_items"]
+                                                if x["found_id"] != found_id
+                                            ]
+
+                                            st.session_state.finder_contacts.pop(
+                                                found_id, None
+                                            )
+
+                                            st.success("Found item deleted successfully!")
+                                            st.rerun()
+
+                                        else:
+                                            st.error(
+                                                delete_response.json().get(
+                                                    "message",
+                                                    "Unable to delete item."
+                                                )
+                                            )
+
+                                    except requests.exceptions.RequestException:
+                                        st.error("Server connection failed.")
+
+                        # FINDER CONTACT DETAILS
+                        if found_id in st.session_state.finder_contacts:
+
+                            contact = st.session_state.finder_contacts[found_id]
+
+                            with st.expander(
+                                "Finder Contact Details",
+                                expanded=True
+                            ):
+                                st.write(f"**Username:** {contact['username']}")
+                                st.write(f"**Email:** {contact['email']}")
+
+            else:
+                st.info("No found items reported yet.")
+
+        else:
+            st.info("Click Refresh Items to load the latest reports.")
 
     if st.button("Logout"):
         st.session_state.user = None

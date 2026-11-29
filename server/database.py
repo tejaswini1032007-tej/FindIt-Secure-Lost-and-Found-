@@ -32,6 +32,7 @@ def get_connection():
     return conn
 
 
+
 def create_tables():
 
     conn = get_connection()
@@ -39,8 +40,14 @@ def create_tables():
 
     if DATABASE_URL:
         id_type = "SERIAL PRIMARY KEY"
+        column_check = """
+            SELECT column_name
+            FROM information_schema.columns
+            WHERE table_name = %s
+        """
     else:
         id_type = "INTEGER PRIMARY KEY AUTOINCREMENT"
+        column_check = "PRAGMA table_info({})"
 
     cursor.execute(f"""
     CREATE TABLE IF NOT EXISTS users (
@@ -60,6 +67,7 @@ def create_tables():
         location TEXT,
         date TEXT,
         status TEXT DEFAULT 'Lost',
+        image_path TEXT,
         FOREIGN KEY(user_id) REFERENCES users(user_id)
     )
     """)
@@ -73,6 +81,7 @@ def create_tables():
         location TEXT,
         date TEXT,
         status TEXT DEFAULT 'Available',
+        image_path TEXT,
         FOREIGN KEY(user_id) REFERENCES users(user_id)
     )
     """)
@@ -84,6 +93,21 @@ def create_tables():
         FOREIGN KEY(user_id) REFERENCES users(user_id)
     )
     """)
+
+    # Add image_path to existing tables if it is missing
+    for table in ["lost_items", "found_items"]:
+
+        if DATABASE_URL:
+            cursor.execute(column_check, (table,))
+            columns = [row["column_name"] for row in cursor.fetchall()]
+        else:
+            cursor.execute(column_check.format(table))
+            columns = [row["name"] for row in cursor.fetchall()]
+
+        if "image_path" not in columns:
+            cursor.execute(
+                f"ALTER TABLE {table} ADD COLUMN image_path TEXT"
+            )
 
     conn.commit()
     cursor.close()

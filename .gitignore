@@ -4,3 +4,4 @@ __pycache__/
 database/findit.db
 .env
 .streamlit/secrets.toml
+server/uploads/
